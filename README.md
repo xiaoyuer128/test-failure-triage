@@ -59,3 +59,9 @@ python evals/run_rounds.py
 ## Release v0.1.0 / 发布版本
 
 MIT licensed. [Installation and complete demo / 安装与完整演示](docs/INSTALLATION.md). Run `python scripts/demo.py`. Platform indexing and Agent auto-activation are not certified by local checks.
+
+## v0.1.1 — 2026-12-01
+
+Locations and signals use retained evidence only; bounded failure messages with truncation flags; early location-count stop. / 位置和信号仅使用可复核正文，消息限长并标记截断，位置数量提前停止。
+
+Latest local regression: 17 test methods passed. [Evidence](evals/hardening-2026-12-01.json). Earlier test counts and installation records refer to v0.1.0; its ZIP and pinned commits remain unchanged. These fixes do not establish complete resource isolation or independent Agent accuracy. / 旧安装记录与归档仍属于 v0.1.0，本次不宣称边界穷尽或独立 Agent 效果。
