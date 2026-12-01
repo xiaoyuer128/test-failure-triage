@@ -29,7 +29,9 @@ def locations(text):
             item = {'path':match.group(1).strip(), 'line':int(match.group(2))}
             if item not in result:
                 result.append(item)
-    return result[:50]
+                if len(result) >= 50:
+                    return result
+    return result
 
 
 def source_context(root, location):
@@ -97,8 +99,10 @@ def analyze(report, source_root, log=None):
         evidence=[]
         for failure in failures:
             text=''.join(failure.itertext())
-            refs=locations(text)
-            evidence.append({'kind':tag(failure),'reported_type':failure.get('type'), 'message':failure.get('message',''), 'text':text[:16000], 'text_truncated':len(text)>16000, 'signals':signals(failure.get('message','')+'\n'+text), 'locations':[{**ref,'source':source_context(root,ref)} for ref in refs]})
+            retained=text[:16000]
+            message=failure.get('message','')
+            refs=locations(retained)
+            evidence.append({'kind':tag(failure),'reported_type':failure.get('type','')[:1000], 'message':message[:16000], 'message_truncated':len(message)>16000, 'text':retained, 'text_truncated':len(text)>16000, 'signals':signals(message[:16000]+'\n'+retained), 'locations':[{**ref,'source':source_context(root,ref)} for ref in refs]})
         captured=[]
         for child in children:
             if tag(child) in ('system-out','system-err'):
